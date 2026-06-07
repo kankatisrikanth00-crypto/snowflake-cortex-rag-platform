@@ -60,7 +60,7 @@ with tab_ask:
     st.dataframe(
         df("""SELECT asked_at, question, top_k, LEFT(answer,100) AS answer
                FROM RAG_PLATFORM.KB.RAG_QUERIES ORDER BY asked_at DESC LIMIT 10"""),
-        use_container_width=True, hide_index=True)
+        use_container_width=True)
 
 # -------------------------------------------------------------- Evaluation ---
 with tab_eval:
@@ -75,7 +75,7 @@ with tab_eval:
     st.dataframe(df("""SELECT qid, hit_at_k, first_expected_rank,
                               ROUND(reciprocal_rank,3) AS rr
                        FROM RAG_PLATFORM.KB.EVAL_RETRIEVAL ORDER BY qid"""),
-                 use_container_width=True, hide_index=True)
+                 use_container_width=True)
 
     st.subheader("Answer quality (LLM-as-judge)")
     am = df("SELECT * FROM RAG_PLATFORM.KB.VW_ANSWER_METRICS")
@@ -87,4 +87,4 @@ with tab_eval:
         z.metric("% well-grounded", f"{a['PCT_WELL_GROUNDED']:.0%}")
     st.dataframe(df("""SELECT qid, groundedness, relevance, reason
                        FROM RAG_PLATFORM.KB.EVAL_ANSWERS ORDER BY qid"""),
-                 use_container_width=True, hide_index=True)
+                 use_container_width=True)
